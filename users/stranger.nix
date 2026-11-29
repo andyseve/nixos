@@ -36,6 +36,7 @@ rec {
       })
     ];
   home-manager-module = false;
+  standaloneHomeModules = source: [ (source + "/modules/default.nix") ];
 
   homeConfig =
     { isDarwin, ... }:

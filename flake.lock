@@ -136,6 +136,23 @@
         "type": "github"
       }
     },
+    "home-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794817784,
+        "narHash": "sha256-atvSRsYWy8nKKyHoZ6gcWzeMZPVWpaE4A3EeoTGrjp8=",
+        "ref": "main",
+        "rev": "80f8ef48d96348a881b92b69ee205deefb07dcd7",
+        "revCount": 22,
+        "type": "git",
+        "url": "https://github.com/andyseve/home-manager.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://github.com/andyseve/home-manager.git"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -595,6 +612,7 @@
     "root": {
       "inputs": {
         "darwin": "darwin",
+        "home-config": "home-config",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "lix": "lix",

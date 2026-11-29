@@ -30,6 +30,11 @@
     home-manager.url = "github:nix-community/home-manager/release-25.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    home-config = {
+      url = "git+https://github.com/andyseve/home-manager.git?ref=main";
+      flake = false;
+    };
+
     # HYPRLAND desktop manager for wayland
     hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
@@ -60,6 +65,15 @@
     darwinConfigurations = inputs.nixpkgs.lib.foldlAttrs (utils.mkHostDarwin inputs) { } (
       inputs.nixpkgs.lib.mapAttrs (name: _value: utils.mkHost name) hostConfigs
     );
+    homeConfigurations = inputs.nixpkgs.lib.concatMapAttrs (
+      hostname: hostConfig:
+      utils.mkHomeConfigurations inputs hostname hostConfig (
+        if inputs.nixpkgs.lib.hasSuffix "-darwin" hostConfig.system then
+          darwinConfigurations.${hostname}.pkgs
+        else
+          (nixosConfigurations.${hostname} or nixosConfigurations."${hostname}-wsl").pkgs
+      )
+    ) hostConfigs;
     formatter = builtins.listToAttrs (
       builtins.map (system: {
         name = system;
