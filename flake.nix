@@ -65,15 +65,9 @@
     darwinConfigurations = inputs.nixpkgs.lib.foldlAttrs (utils.mkHostDarwin inputs) { } (
       inputs.nixpkgs.lib.mapAttrs (name: _value: utils.mkHost name) hostConfigs
     );
-    homeConfigurations = inputs.nixpkgs.lib.concatMapAttrs (
-      hostname: hostConfig:
-      utils.mkHomeConfigurations inputs hostname hostConfig (
-        if inputs.nixpkgs.lib.hasSuffix "-darwin" hostConfig.system then
-          darwinConfigurations.${hostname}.pkgs
-        else
-          (nixosConfigurations.${hostname} or nixosConfigurations."${hostname}-wsl").pkgs
-      )
-    ) hostConfigs;
+    homeConfigurations = utils.mkHomeConfigurations inputs {
+      inherit hostConfigs nixosConfigurations darwinConfigurations;
+    };
     formatter = builtins.listToAttrs (
       builtins.map (system: {
         name = system;
