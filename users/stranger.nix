@@ -35,19 +35,11 @@ rec {
         };
       })
     ];
-  home-manager-module = false;
+  home-manager-module = true;
+  homeFlake = "github:andyseve/home-manager/ad0380da65209f8a5c5baacdd25ac38475abc43a";
+  homeModules = [ (builtins.getFlake homeFlake).homeModules.default ];
 
-  homeConfig =
-    { isDarwin, ... }:
-    {
-      home-manager.users.${username} = {
-        home = {
-          inherit username;
-          homeDirectory = if isDarwin then "/Users/${username}" else "${home}/${username}";
-          stateVersion = "24.11";
-        };
-        programs.home-manager.enable = true;
-        programs.zsh.enable = true;
-      };
-    };
+  homeConfig = {
+    home-manager.users.${username}.imports = homeModules;
+  };
 }

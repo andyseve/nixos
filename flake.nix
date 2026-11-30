@@ -60,6 +60,12 @@
     darwinConfigurations = inputs.nixpkgs.lib.foldlAttrs (utils.mkHostDarwin inputs) { } (
       inputs.nixpkgs.lib.mapAttrs (name: _value: utils.mkHost name) hostConfigs
     );
+    homeConfigurations = utils.mkHomeConfigurations inputs.home-manager hostConfigs (
+      nixosConfigurations
+      // inputs.nixpkgs.lib.filterAttrs (
+        name: _: inputs.nixpkgs.lib.hasSuffix "-darwin" hostConfigs.${name}.system
+      ) darwinConfigurations
+    );
     formatter = builtins.listToAttrs (
       builtins.map (system: {
         name = system;

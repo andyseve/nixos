@@ -36,3 +36,4 @@ in
 // import ./modules.nix { inherit lib; }
 // import ./host.nix { inherit lib; }
 // import ./user.nix { inherit lib; }
+// import ./home.nix { inherit lib; }
