@@ -36,9 +36,7 @@ rec {
       })
     ];
   home-manager-module = false;
-  standaloneHome = { inputs, ... }: {
-    modules = [ (inputs.home-config + "/modules/default.nix") ];
-  };
+  homeFlake = "home-config";
 
   homeConfig =
     { isDarwin, ... }:

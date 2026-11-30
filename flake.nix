@@ -32,7 +32,8 @@
 
     home-config = {
       url = "git+https://github.com/andyseve/home-manager.git?ref=main";
-      flake = false;
+      inputs.nixos-config.follows = "";
+      inputs.home-manager.follows = "home-manager";
     };
 
     # HYPRLAND desktop manager for wayland

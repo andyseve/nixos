@@ -20,22 +20,19 @@
               username:
               let
                 user = import ../users/${username}.nix { inherit lib hostConfig; };
-                home = user.standaloneHome {
-                  inherit inputs hostConfig systemConfig;
-                  hostname = name;
-                };
               in
-              lib.optionalAttrs (user ? standaloneHome && home != null) {
+              lib.optionalAttrs (user ? homeFlake) {
                 "${user.username}@${name}" = inputs.home-manager.lib.homeManagerConfiguration {
                   inherit (systemConfig) pkgs;
                   extraSpecialArgs = {
-                    inherit hostConfig;
+                    inherit hostConfig systemConfig;
                     upkgs = import inputs.unstable {
                       inherit (hostConfig) system;
                       config.allowUnfree = hostConfig.unfree;
                     };
                   };
-                  modules = home.modules ++ [
+                  modules = [
+                    inputs.${user.homeFlake}.homeModules.default
                     {
                       home.username = lib.mkForce user.username;
                       home.homeDirectory = lib.mkForce systemConfig.config.users.users.${user.username}.home;
