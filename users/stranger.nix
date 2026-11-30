@@ -36,7 +36,7 @@ rec {
       })
     ];
   home-manager-module = false;
-  homeFlake = "home-config";
+  homeFlake = "git+https://github.com/andyseve/home-manager.git?rev=80f8ef48d96348a881b92b69ee205deefb07dcd7";
 
   homeConfig =
     { isDarwin, ... }:

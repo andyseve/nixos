@@ -32,7 +32,7 @@
                     };
                   };
                   modules = [
-                    inputs.${user.homeFlake}.homeModules.default
+                    (builtins.getFlake user.homeFlake).homeModules.default
                     {
                       home.username = lib.mkForce user.username;
                       home.homeDirectory = lib.mkForce systemConfig.config.users.users.${user.username}.home;

@@ -30,12 +30,6 @@
     home-manager.url = "github:nix-community/home-manager/release-25.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-config = {
-      url = "git+https://github.com/andyseve/home-manager.git?ref=main";
-      inputs.nixos-config.follows = "";
-      inputs.home-manager.follows = "home-manager";
-    };
-
     # HYPRLAND desktop manager for wayland
     hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
