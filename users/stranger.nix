@@ -36,7 +36,7 @@ rec {
       })
     ];
   home-manager-module = true;
-  homeFlake = "github:andyseve/home-manager/ad0380da65209f8a5c5baacdd25ac38475abc43a";
+  homeFlake = "github:andyseve/home-manager/06d717bd076bb919c52b65a2680c5751cae2e66f";
   homeModules = [ (builtins.getFlake homeFlake).homeModules.default ];
 
   homeConfig = {
